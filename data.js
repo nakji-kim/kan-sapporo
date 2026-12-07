@@ -43,7 +43,7 @@ window.TRIP = {
 
   days: [
     {
-      label: "1일차", date: "12/7", dow: "월", area: "✅ 완료 · 청주 → 신치토세 → 삿포로",
+      label: "1일차", done: true, date: "12/7", dow: "월", area: "청주 → 신치토세 → 삿포로",
       stay: "삿포로 호텔 by 그랑벨",
       route: [{n: "JR 삿포로역", ll: [43.06866, 141.35079]}, {n: "숙소 · 삿포로 호텔 by 그랑벨", ll: [43.06975, 141.35778], home: true}],
       routeNote: "공항 이동은 빼고 그렸어요.",

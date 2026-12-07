@@ -71,6 +71,10 @@ section[hidden]{display:none}
 .chip span{font-size:12px;color:var(--muted)}
 .chip[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:var(--card)}
 .chip[aria-pressed="true"] span{color:inherit;opacity:.8}
+.chip.done{opacity:.55;background:var(--line)}
+.chip.done b::after{content:" ✓"}
+.chip.done[aria-pressed="true"]{opacity:.8}
+ol.tl.done .card{background:var(--line);opacity:.65;box-shadow:none}
 .dayhead{margin:10px 0 14px}
 .dayhead h2{font-family:"Gowun Batang",serif;font-size:22px;margin:0}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -318,7 +322,7 @@ footer a{color:var(--muted)}
   const daysEl = $("#days");
   T.days.forEach((d, i) => {
     const b = document.createElement("button");
-    b.className = "chip";
+    b.className = "chip" + (d.done ? " done" : "");
     b.innerHTML = "<b>" + esc(d.label) + "</b><span>" + esc(d.date) + " " + esc(d.dow) + "</span>";
     b.addEventListener("click", () => showDay(i));
     daysEl.appendChild(b);
@@ -409,7 +413,8 @@ footer a{color:var(--muted)}
     h += '<span class="tag">' + esc(d.date) + " (" + esc(d.dow) + ")</span>";
     if (d.pass) h += '<span class="tag">' + esc(d.pass) + "</span>";
     if (d.stay) h += '<span class="tag stay">🛏 ' + esc(d.stay) + "</span>";
-    h += '</div></div><ol class="tl">';
+    if (d.done) h += '<span class="tag">✓ 완료</span>';
+    h += '</div></div><ol class="tl' + (d.done ? ' done' : '') + '">';
     let fareSum = 0, fareUnknown = false;
     const yenTxt = n => n.toLocaleString("ko-KR") + "엔";
     function mvHtml(it){
@@ -585,6 +590,8 @@ footer a{color:var(--muted)}
   // restore
   let startDay = tripIdx >= 0 ? tripIdx : 0;
   try{ const sd = sessionStorage.getItem("day"); if (sd !== null && tripIdx < 0) startDay = +sd; }catch(e){}
+  // 그날이 완료(done)면 다음 날을 먼저 열기
+  while (startDay < T.days.length - 1 && T.days[startDay].done) startDay++;
   showDay(Math.min(startDay, T.days.length - 1));
   try{ const t = sessionStorage.getItem("tab"); if (t) document.querySelector('nav.tabs button[data-tab="' + t + '"]').click(); }catch(e){}
 })();
